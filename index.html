@@ -273,7 +273,7 @@ details p{color:var(--muted);margin-top:8px;font-size:.95rem}
 
 <script>
 const $ = id => document.getElementById(id);
-const STOP = new Set("a an and are as at be by for from has have in is it its of on or that the to was were will with you your we our they their this these those who which not can able must should would about into over more than such other also any all etc per using use work working team teams experience years year role job candidate looking join company".split(" "));
+const STOP = new Set("a an and are as at be by for from has have in is it its of on or that the to was were will with you your we our they their this these those who which not can able must should would about into over more than such other also any all etc per using use work working team teams experience years year role job candidate looking join company we us if so do e.g i.e".split(" "));
 const VERBS = "led managed built developed designed created implemented launched improved increased reduced delivered automated deployed optimized analyzed achieved established coordinated trained mentored migrated architected engineered streamlined resolved generated drove owned shipped scaled configured maintained monitored integrated secured tested wrote".split(" ");
 const WEAK = ["responsible for","worked on","helped with","helped to","duties included","tasked with","assisted with","participated in","involved in"];
 const BUZZ = ["hard-working","hardworking","team player","go-getter","self-starter","synergy","results-driven","detail-oriented","think outside the box","passionate"];
@@ -285,7 +285,15 @@ const SECTIONS = {
   projects:/\b(projects|certifications|achievements)/i
 };
 
-function words(t){return (t.toLowerCase().match(/[a-z][a-z+#.\-]{1,}/g)||[])}
+function words(t){
+  const s = t.toLowerCase()
+    .replace(/\bk8s\b/g,"kubernetes")
+    .replace(/\bamazon web services\b/g,"aws")
+    .replace(/\bci\s*\/\s*cd\b/g,"cicd");
+  return (s.match(/[a-z][a-z0-9+#.\-]*/g)||[])
+    .map(w=>w.replace(/[.\-]+$/,""))
+    .filter(w=>w.length>1);
+}
 
 function analyze(text, jd){
   const checks = [];
@@ -333,7 +341,7 @@ function analyze(text, jd){
   else add("warn","Weak or few action verbs","Start bullets with verbs such as Built, Led, Automated, Reduced, Deployed.",8);
 
   // Metrics
-  const nums = (text.match(/\d+(\.\d+)?\s?(%|x|k|m|\+)|[$£€₹]\s?\d|\b\d{2,}\s?(users|clients|servers|requests|customers|projects|services|repos|pipelines)/gi)||[]).length;
+  const nums = (text.match(/\d+(\.\d+)?\s?(%|\+|(x|k|m)\b)|[$£€₹]\s?\d|\b\d+\s?(users|clients|servers|requests|customers|projects|services|microservices|repos|pipelines|seconds|minutes|hours)\b/gi)||[]).length;
   if(nums>=3) add("pass","Measurable results",`${nums} numbers or percentages show real impact.`,10);
   else add("fail","Not enough measurable results","Add numbers: \"cut deploy time by 40%\", \"served 5k users\", \"managed 12 services\".",10);
 
@@ -348,7 +356,7 @@ function analyze(text, jd){
   let kw=null;
   if(jd&&jd.trim().length>40){
     const freq={};
-    words(jd).filter(w=>!STOP.has(w)&&w.length>2).forEach(w=>freq[w]=(freq[w]||0)+1);
+    words(jd).filter(w=>!STOP.has(w)&&w.length>1).forEach(w=>freq[w]=(freq[w]||0)+1);
     const top = Object.entries(freq).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,18).map(e=>e[0]);
     const cvWords = new Set(words(text));
     const hit = top.filter(w=>cvWords.has(w)), miss = top.filter(w=>!cvWords.has(w));

@@ -1,40 +1,45 @@
-ResumeScan
+# ResumeScan
 
-A free, browser-based tool that checks whether your CV is ATS-friendly. Paste your CV or upload a PDF/TXT file and get a score, a fix-first checklist and an optional keyword match against a job description.
+A free, browser-based tool that checks whether your CV is ATS-friendly. Paste your CV or upload a PDF or TXT file to get a score out of 100, a fix-first checklist and an optional keyword match against a job description.
 
-Everything runs in the browser. Your CV is never uploaded or stored.
+## Features
 
-Features
+- ATS score with a prioritized fix list
+- Checks for contact details, section headings, length, parser-unfriendly symbols, dates, action verbs, measurable results, weak phrases and buzzwords
+- Keyword match against a pasted job description, including aliases such as `k8s` = Kubernetes
+- PDF and TXT upload (text extracted with pdf.js)
+- "Check another CV" button that clears the CV, job description and file
+- Responsive layout
 
-	•	ATS score out of 100 with a prioritized fix list
-	•	12+ checks: contact details, section headings, length, parser-unfriendly symbols, dates, action verbs, measurable results, weak phrases and buzzwords
-	•	Keyword match against a pasted job description
-	•	PDF and TXT upload (text extracted with pdf.js)
-	•	"Check another CV" button that clears the CV, job description and file
-	•	Responsive layout
+## Tech stack
 
-Tech Stack
+HTML, CSS and vanilla JavaScript in a single file (`index.html`). pdf.js and Google Fonts load from CDNs.
 
-HTML, CSS and vanilla JavaScript in a single file. pdf.js is loaded from a CDN.
+## Run locally
 
-Run Locally
+```bash
+git clone https://github.com/nikhil-flux/resume-scan.git
+cd resume-scan
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-git clone https://github.com/nikhil-flux/resumescan.git
-cd resumescan
-python -m http.server 8000
+Open http://127.0.0.1:8000 in your browser. You can also double-click `index.html`.
 
-Open http://127.0.0.1:8000/resumescan.html. You can also just double-click the file.
+## How it works
 
-How It Works
+1. **Parse test:** contact details, standard headings and symbols that confuse parsers
+2. **Quality test:** length, action verbs, numbers and weak phrases
+3. **Keyword match:** the most frequent words in the job post compared with your CV
 
-	1.	Parse test: contact info, standard headings and symbols that confuse parsers
-	2.	Quality test: length, action verbs, numbers and weak phrases
-	3.	Keyword match: top keywords from the job post vs. your CV
+## Privacy
 
-Disclaimer
+Your CV is analyzed in your browser and is not uploaded. The page does contact third-party services to load fonts and pdf.js, and counterapi.dev for a shared count of checks. No CV text is sent to the counter.
 
-ResumeScan gives guidance, not a guarantee. Every ATS works differently, so use the score as an improvement checklist.
+## Limitations
 
-Author
+- The score comes from simple rules. It is guidance, not a guarantee, and every ATS works differently.
+- Keyword matching uses individual words, so phrases and many synonyms are not recognized.
 
-Built by nikhil-flux
+## Author
+
+Built by [nikhil-flux](https://github.com/nikhil-flux)
